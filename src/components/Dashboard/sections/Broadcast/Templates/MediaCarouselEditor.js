@@ -91,8 +91,23 @@ const MediaCarouselEditor = forwardRef(({
                     } else if (button.type === 'url') {
                         const urlButton = { type: "url", text: button.text, url: button.value || "" };
                         if (button.value && button.value.includes('{{')) {
-                            let exampleUrl = button.value.replace(/\{\{[\w_]+\}\}/g, 'example');
-                            urlButton.example = [exampleUrl];
+                            let exampleVal = 'cart';
+                            if (button.example) {
+                                if (Array.isArray(button.example) && button.example[0]) {
+                                    exampleVal = button.example[0];
+                                } else if (typeof button.example === 'string') {
+                                    exampleVal = button.example;
+                                }
+                            }
+                            if (typeof exampleVal === 'string' && (exampleVal.startsWith('http://') || exampleVal.startsWith('https://'))) {
+                                const base = button.value.split('{{')[0];
+                                if (base && exampleVal.startsWith(base)) {
+                                    exampleVal = exampleVal.slice(base.length).replace(/^\/+/, '') || 'cart';
+                                } else {
+                                    exampleVal = exampleVal.replace(/^https?:\/\/[^\/]+\/?/, '').replace(/^\/+/, '') || 'cart';
+                                }
+                            }
+                            urlButton.example = [exampleVal || 'cart'];
                         }
                         buttonsArray.push(urlButton);
                     } else if (button.type === 'quick_reply') {

@@ -164,7 +164,7 @@ export const parseTemplateForForm = (template) => {
                 } catch (e) {
                     console.error("Error parsing redirectLink from URL", e);
                 }
-                templateButtons.push({ type: 'URL', text: btn.text || '', value: originalUrl });
+                templateButtons.push({ type: 'URL', text: btn.text || '', value: originalUrl, example: btn.example });
             } else if (btn.type === 'PHONE_NUMBER') {
                 templateButtons.push({ type: 'PHONE_NUMBER', text: btn.text || '', value: btn.phone_number || '' });
             } else if (btn.type === 'COPY_CODE') {
